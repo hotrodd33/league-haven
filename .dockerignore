@@ -1,0 +1,10 @@
+node_modules
+public-site/node_modules
+dist
+.env
+.env.*
+.git
+.github
+.claude
+data
+wp-plugin

@@ -205,10 +205,10 @@ Match the file you are editing. Do not reformat a file you are not otherwise cha
 `npm test` runs Node's built-in test runner:
 
 ```json
-"test": "node --test server/routes/calendar-ics.test.js"
+"test": "node --test server/routes/calendar-ics.test.js server/vercel-headers.test.js server/db-ssl.test.js"
 ```
 
-That is the only automated test. It uses `node:test` and `node:assert/strict`. The test file sits next to `server/routes/calendar-ics.js` and exercises pure functions with no database, network, or env secrets.
+Those are the only automated tests. They use `node:test` and `node:assert/strict`, sit next to the file they test, and exercise pure functions with no database, network, or env secrets.
 
 When you change behavior:
 
