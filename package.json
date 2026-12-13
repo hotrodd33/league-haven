@@ -6,9 +6,10 @@
     "dev": "vite",
     "build": "vite build && cd public-site && npm install && npx vite build",
     "preview": "vite preview",
+    "start": "node server/index.js",
     "server": "node server/index.js",
     "dev:all": "concurrently \"npm run server\" \"npm run dev\"",
-    "test": "node --test server/routes/calendar-ics.test.js"
+    "test": "node --test server/routes/calendar-ics.test.js server/vercel-headers.test.js server/db-ssl.test.js"
   },
   "dependencies": {
     "@sendgrid/mail": "^8.1.6",

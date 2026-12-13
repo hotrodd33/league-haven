@@ -1,10 +1,20 @@
 const { Pool } = require('pg');
 const { attachDatabasePool } = require('@vercel/functions');
 
+// A database on the same host or Docker network (localhost, or a service name
+// with no dots) has no TLS. So does one whose URL says sslmode=disable.
+function isLocalDatabase(u) {
+  return u.searchParams.get('sslmode') === 'disable' || u.hostname === 'localhost' || !u.hostname.includes('.');
+}
+
 function buildConnectionString(url) {
   if (!url) return url;
   try {
     const u = new URL(url);
+    if (isLocalDatabase(u)) {
+      u.searchParams.set('sslmode', 'disable');
+      return u.toString();
+    }
     u.searchParams.set('sslmode', 'verify-full');
     return u.toString();
   } catch {
@@ -1175,4 +1185,4 @@ async function ensureReady() {
   return migrating;
 }
 
-module.exports = { pool, ensureReady };
+module.exports = { pool, ensureReady, buildConnectionString };

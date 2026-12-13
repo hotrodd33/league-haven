@@ -337,6 +337,10 @@ npm run build      # Output to dist/ (portal + public site)
 
 Deployed to Vercel with auto-deploys from the `main` branch. The Express server runs as a Vercel serverless function via `api/index.js`.
 
+#### Self-hosting (Docker, Coolify, a VPS)
+
+The `Dockerfile` builds both frontends and runs one container: Express on port 3001 serves `/api`, the portal and the public site at `/site`. It applies the `headers` from `vercel.json` itself, so the CSP is defined in one place. Set the same environment variables as on Vercel; `VITE_PUSHER_KEY` and `VITE_PUSHER_CLUSTER` must be passed as build arguments, since Vite bakes them in at build time. A `DATABASE_URL` whose host has no dots (a Docker service name) or `localhost` connects without TLS; any other host uses `sslmode=verify-full`.
+
 ## Database
 
 Tables are auto-created/migrated on first request via `server/db.js`. No manual migration step needed. The schema includes 38 tables:

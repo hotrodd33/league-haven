@@ -43,6 +43,7 @@ const guardianClaimsRoutes = require('./routes/guardian-claims');
 const chatRoutes = require('./routes/chat');
 
 const helmet = require('helmet');
+const { vercelHeaders } = require('./vercel-headers');
 const compression = require('compression');
 
 const app = express();
@@ -54,6 +55,8 @@ const ALLOWED_ORIGINS = process.env.CORS_ORIGINS
   : ['http://localhost:3000', 'http://localhost:5173', 'http://localhost:3001', 'http://localhost:4173'];
 
 app.use(helmet({ contentSecurityPolicy: false }));
+// Off Vercel nothing applies vercel.json's headers (CSP, frame rules), so the app does.
+if (!process.env.VERCEL) app.use(vercelHeaders());
 app.use(compression());
 app.use(cors({
   origin: (origin, callback) => {
